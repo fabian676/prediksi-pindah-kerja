@@ -1,4 +1,5 @@
 import joblib
+from pathlib import Path
 import numpy as np
 import pandas as pd
 import streamlit as st
@@ -7,7 +8,7 @@ st.set_page_config(page_title="Prediksi Pindah Kerja", layout="wide")
 
 @st.cache_resource
 def load():
-    return joblib.load("model.joblib")
+        return joblib.load(Path(__file__).parent / "model.joblib")
 
 art = load()
 st.title("Prediksi Keinginan Pindah Kerja")
